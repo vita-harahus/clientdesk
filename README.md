@@ -6,16 +6,20 @@ Each client gets a checklist for the month (bank statements, payroll, receipts),
 
 > Demo firm: _Ledgerline Accounting_, with ten made-up small-business clients. A second firm, _Brightbook CPA_, shows that firms never see each other's data. All data is made up.
 
-![Client home](docs/screenshots/03-client-home.png)
+![Client home](docs/screenshots/client-home.png)
 
 ## Try it
+
+**Live demo: [vita-harahus.github.io/clientdesk](https://vita-harahus.github.io/clientdesk/)**. Pick a demo account on the sign-in page, no sign-up needed.
+
+Or run it locally:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 and pick a demo account. No accounts, keys or servers needed: in demo mode the data and files live in your browser, and **Reset demo** in the sidebar brings everything back.
+Then open `http://localhost:5173` and pick a demo account. No accounts, keys or servers needed: in demo mode the data and files live in your browser, and **Reset demo** in the sidebar brings everything back.
 
 | Account                    | Role       | What they see                                      |
 | -------------------------- | ---------- | -------------------------------------------------- |
