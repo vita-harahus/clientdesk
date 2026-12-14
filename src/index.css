@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * ClientDesk design tokens. Change the look of the whole app here:
+ * every screen uses these names (bg-brand, text-ink, border-line, bg-st-review-bg ...),
+ * never raw hex codes. See README → "Restyle".
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Text and lines */
+  --color-ink: #1B2420;
+  --color-ink-2: #3D4A44;
+  --color-muted: #6B7770;
+  --color-faint: #9BA59F;
+  --color-line: #E5E3DC;
+  --color-line-2: #EFEDE6;
+
+  /* Backgrounds */
+  --color-canvas: #F7F5EF;
+  --color-surface: #FFFFFF;
+  --color-sidebar: #1E3A33;
+  --color-sidebar-ink: #E9EFEC;
+  --color-sidebar-muted: #9DB3AA;
+
+  /* Brand: deep forest green with a warm honey accent */
+  --color-brand: #2F5D50;
+  --color-brand-600: #24463D;
+  --color-brand-50: #EEF4F1;
+  --color-brand-100: #D9E7E0;
+  --color-accent: #E7B977;
+  --color-accent-50: #FBF3E6;
+
+  /* Period status: collecting → in progress → review → filed */
+  --color-st-documents: #A16207;
+  --color-st-documents-bg: #FEF6E4;
+  --color-st-progress: #2F5D50;
+  --color-st-progress-bg: #EEF4F1;
+  --color-st-review: #6D4AA8;
+  --color-st-review-bg: #F3EEFB;
+  --color-st-filed: #4B5563;
+  --color-st-filed-bg: #F1F2F4;
+
+  /* Checklist item status */
+  --color-ok: #15803D;
+  --color-ok-bg: #E8F6EC;
+  --color-warn: #B45309;
+  --color-warn-bg: #FEF3E2;
+  --color-danger: #C2410C;
+  --color-danger-bg: #FDEDE6;
+
+  --shadow-card: 0 1px 2px rgba(27, 36, 32, 0.05), 0 1px 1px rgba(27, 36, 32, 0.03);
+  --shadow-pop: 0 14px 36px -10px rgba(27, 36, 32, 0.22), 0 2px 6px rgba(27, 36, 32, 0.06);
+}
+
+@layer base {
+  /* No sideways scrolling anywhere: long words wrap, and nothing may push the page wider than the screen. */
+  html, body { overflow-x: clip; max-width: 100%; }
+  @supports not (overflow: clip) { html, body { overflow-x: hidden; } }
+  html { -webkit-font-smoothing: antialiased; }
+  body { overflow-wrap: break-word; }
+  #root { min-width: 0; max-width: 100%; }
+  img, svg, video, canvas { max-width: 100%; }
+  body { @apply bg-canvas text-ink font-sans text-[14px] leading-[1.45]; font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: var(--color-brand-100); }
+  *:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+.num { font-variant-numeric: tabular-nums; }
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: #d8d5cc transparent; }
