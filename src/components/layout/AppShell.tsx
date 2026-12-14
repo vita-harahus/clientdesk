@@ -47,7 +47,10 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mx-3 mb-4 rounded-xl bg-white/[0.06] px-3 py-2.5">
         <p className="truncate text-[13px] font-semibold">{org?.name ?? 'No firm yet'}</p>
         <p className="truncate text-[11.5px] text-sidebar-muted">
-          {company ?? (isStaff(me.role) ? `${clients.length} client${clients.length === 1 ? '' : 's'} you can see` : 'Client portal')}
+          {company ??
+            (isStaff(me.role)
+              ? `${clients.length} client${clients.length === 1 ? '' : 's'} you can see`
+              : 'Client portal')}
         </p>
       </div>
       <nav className="flex-1 space-y-0.5 px-3">
@@ -59,7 +62,9 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             className={({ isActive }) =>
               cn(
                 'flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] font-medium transition-colors',
-                isActive ? 'bg-white/[0.12] text-white' : 'text-sidebar-muted hover:bg-white/[0.06] hover:text-sidebar-ink',
+                isActive
+                  ? 'bg-white/[0.12] text-white'
+                  : 'text-sidebar-muted hover:bg-white/[0.06] hover:text-sidebar-ink',
               )
             }
           >
@@ -144,7 +149,15 @@ export function AppShell() {
   )
 }
 
-export function PageHeader({ title, description, actions }: { title: ReactNode; description?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: ReactNode
+  description?: ReactNode
+  actions?: ReactNode
+}) {
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">

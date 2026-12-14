@@ -19,7 +19,6 @@ const ClientProfile = lazy(() => import('@/pages/ClientProfile'))
 const Team = lazy(() => import('@/pages/Team'))
 const Audit = lazy(() => import('@/pages/Audit'))
 
-
 function Guard({ allow, children }: { allow?: (r: Role) => boolean; children: React.ReactNode }) {
   const { user } = useAppData()
   if (!user) return <Navigate to="/login" replace />
@@ -53,15 +52,64 @@ export default function App() {
           }
         >
           <Route path="/" element={<Navigate to={user ? homeFor(user.role) : '/login'} replace />} />
-          <Route path="/home" element={<Guard allow={isClient}><ClientHome /></Guard>} />
-          <Route path="/checklist" element={<Guard allow={isClient}><Checklist /></Guard>} />
-          <Route path="/upload" element={<Guard allow={isClient}><UploadPage /></Guard>} />
+          <Route
+            path="/home"
+            element={
+              <Guard allow={isClient}>
+                <ClientHome />
+              </Guard>
+            }
+          />
+          <Route
+            path="/checklist"
+            element={
+              <Guard allow={isClient}>
+                <Checklist />
+              </Guard>
+            }
+          />
+          <Route
+            path="/upload"
+            element={
+              <Guard allow={isClient}>
+                <UploadPage />
+              </Guard>
+            }
+          />
           <Route path="/messages" element={<Messages />} />
           <Route path="/messages/:clientId" element={<Messages />} />
-          <Route path="/clients" element={<Guard allow={can.seeCaseload}><Caseload /></Guard>} />
-          <Route path="/clients/:id" element={<Guard allow={can.seeCaseload}><ClientProfile /></Guard>} />
-          <Route path="/team" element={<Guard allow={can.manageUsers}><Team /></Guard>} />
-          <Route path="/audit" element={<Guard allow={can.seeAudit}><Audit /></Guard>} />
+          <Route
+            path="/clients"
+            element={
+              <Guard allow={can.seeCaseload}>
+                <Caseload />
+              </Guard>
+            }
+          />
+          <Route
+            path="/clients/:id"
+            element={
+              <Guard allow={can.seeCaseload}>
+                <ClientProfile />
+              </Guard>
+            }
+          />
+          <Route
+            path="/team"
+            element={
+              <Guard allow={can.manageUsers}>
+                <Team />
+              </Guard>
+            }
+          />
+          <Route
+            path="/audit"
+            element={
+              <Guard allow={can.seeAudit}>
+                <Audit />
+              </Guard>
+            }
+          />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { demoAnswer, demoReminder, demoSort, guessPeriod, guessType } from '@/lib/ai/demo'
 
 const items = [
-  { id: 'bank-nov', title: 'Chase checking statement', doc_type: 'bank_statement' as const, period_label: 'November 2026' },
+  {
+    id: 'bank-nov',
+    title: 'Chase checking statement',
+    doc_type: 'bank_statement' as const,
+    period_label: 'November 2026',
+  },
   { id: 'payroll-nov', title: 'Payroll report', doc_type: 'payroll_report' as const, period_label: 'November 2026' },
   { id: 'r1', title: 'Fuel receipts', doc_type: 'receipt' as const, period_label: 'November 2026' },
   { id: 'r2', title: 'Supplier receipts', doc_type: 'receipt' as const, period_label: 'November 2026' },
@@ -28,7 +33,10 @@ describe('demo document sorting', () => {
 
 describe('demo client assistant', () => {
   const faq = [
-    { question: 'Can I upload photos of receipts?', answer: 'Yes, as long as the total, date and shop name are readable.' },
+    {
+      question: 'Can I upload photos of receipts?',
+      answer: 'Yes, as long as the total, date and shop name are readable.',
+    },
     { question: 'When are documents due?', answer: 'By the 10th of the next month.' },
   ]
 

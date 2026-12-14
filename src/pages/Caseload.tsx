@@ -8,7 +8,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/field'
 import { Avatar, EmptyState } from '@/components/ui/misc'
 import { PeriodBadge, Progress } from '@/components/bits'
-import { useSummaries } from '@/components/shared'
+import { useSummaries } from '@/lib/summaries'
 import { PageHeader } from '@/components/layout/AppShell'
 
 type Filter = 'all' | 'me' | 'overdue' | 'waiting'
@@ -16,7 +16,19 @@ type Filter = 'all' | 'me' | 'overdue' | 'waiting'
 const needsMe = (s: ClientSummary) => s.toReview.length > 0 || s.unsorted.length > 0
 const waiting = (s: ClientSummary) => s.period?.status === 'documents' && (s.missing.length > 0 || s.replace.length > 0)
 
-function Stat({ label, value, tone, active, onClick }: { label: string; value: number; tone: string; active: boolean; onClick: () => void }) {
+function Stat({
+  label,
+  value,
+  tone,
+  active,
+  onClick,
+}: {
+  label: string
+  value: number
+  tone: string
+  active: boolean
+  onClick: () => void
+}) {
   return (
     <button
       onClick={onClick}
@@ -46,7 +58,9 @@ export default function Caseload() {
     waiting: summaries.filter(waiting).length,
   }
   const rows = sorted
-    .filter((s) => (filter === 'me' ? needsMe(s) : filter === 'overdue' ? s.overdue : filter === 'waiting' ? waiting(s) : true))
+    .filter((s) =>
+      filter === 'me' ? needsMe(s) : filter === 'overdue' ? s.overdue : filter === 'waiting' ? waiting(s) : true,
+    )
     .filter((s) => s.client.company_name.toLowerCase().includes(q.toLowerCase()))
 
   return (
@@ -54,7 +68,9 @@ export default function Caseload() {
       <PageHeader
         title={me.role === 'admin' ? 'All clients' : 'My clients'}
         description={
-          me.role === 'admin' ? 'Every client of the firm, most urgent first.' : 'Only the clients assigned to you, most urgent first.'
+          me.role === 'admin'
+            ? 'Every client of the firm, most urgent first.'
+            : 'Only the clients assigned to you, most urgent first.'
         }
         actions={
           <div className="relative w-full sm:w-56">
@@ -65,10 +81,34 @@ export default function Caseload() {
       />
 
       <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-3 lg:grid-cols-4">
-        <Stat label="Clients" value={counts.all} tone="text-ink" active={filter === 'all'} onClick={() => setFilter('all')} />
-        <Stat label="Need your review" value={counts.me} tone="text-brand" active={filter === 'me'} onClick={() => setFilter('me')} />
-        <Stat label="Overdue" value={counts.overdue} tone="text-danger" active={filter === 'overdue'} onClick={() => setFilter('overdue')} />
-        <Stat label="Waiting on client" value={counts.waiting} tone="text-warn" active={filter === 'waiting'} onClick={() => setFilter('waiting')} />
+        <Stat
+          label="Clients"
+          value={counts.all}
+          tone="text-ink"
+          active={filter === 'all'}
+          onClick={() => setFilter('all')}
+        />
+        <Stat
+          label="Need your review"
+          value={counts.me}
+          tone="text-brand"
+          active={filter === 'me'}
+          onClick={() => setFilter('me')}
+        />
+        <Stat
+          label="Overdue"
+          value={counts.overdue}
+          tone="text-danger"
+          active={filter === 'overdue'}
+          onClick={() => setFilter('overdue')}
+        />
+        <Stat
+          label="Waiting on client"
+          value={counts.waiting}
+          tone="text-warn"
+          active={filter === 'waiting'}
+          onClick={() => setFilter('waiting')}
+        />
       </div>
 
       <Card className="mt-5 overflow-hidden">
@@ -132,7 +172,11 @@ export default function Caseload() {
                     )}
                     {!s.overdue && !s.toReview.length && !s.unsorted.length && (
                       <span className="text-muted">
-                        {waiting(s) && s.period ? dueLabel(s.period.due_date) : s.period?.status === 'filed' ? 'Done' : 'With you'}
+                        {waiting(s) && s.period
+                          ? dueLabel(s.period.due_date)
+                          : s.period?.status === 'filed'
+                            ? 'Done'
+                            : 'With you'}
                       </span>
                     )}
                   </span>

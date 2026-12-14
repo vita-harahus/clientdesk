@@ -69,7 +69,12 @@ function Assistant({ clientId, accountantName }: { clientId: string; accountantN
       />
       <div className="px-5 pb-5">
         <form onSubmit={ask} className="flex gap-2">
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Can I upload photos of receipts?" className="min-w-0 flex-1" />
+          <Input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="e.g. Can I upload photos of receipts?"
+            className="min-w-0 flex-1"
+          />
           <Button type="submit" variant="secondary" loading={busy} aria-label="Ask">
             {!busy && <ArrowRight />}
           </Button>
@@ -97,7 +102,8 @@ export default function ClientHome() {
   const me = useMe()
   const { byId, periods, items, documents, profiles, latest, refresh } = useAppData()
   const client = me.client_id ? byId.client.get(me.client_id) : undefined
-  if (!client) return <EmptyState icon={RefreshCw} title="No company linked" text="Ask your accountant to check your invite." />
+  if (!client)
+    return <EmptyState icon={RefreshCw} title="No company linked" text="Ask your accountant to check your invite." />
 
   const s = summarize(client, { periods, items, documents, profiles, latest })
   const todo = [...s.replace, ...s.missing]
@@ -126,9 +132,16 @@ export default function ClientHome() {
         <Card className="p-5 sm:p-6">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
             <h2 className="text-[17px] font-semibold">{s.period.label} books</h2>
-            <p className={cn('flex items-center gap-1.5 text-[13px]', s.overdue ? 'font-medium text-danger' : 'text-muted')}>
+            <p
+              className={cn(
+                'flex items-center gap-1.5 text-[13px]',
+                s.overdue ? 'font-medium text-danger' : 'text-muted',
+              )}
+            >
               <CalendarClock className="size-4" />
-              {s.period.status === 'documents' ? `${dueLabel(s.period.due_date)} · ${formatDate(s.period.due_date)}` : PERIOD_STATUS_LABEL[s.period.status]}
+              {s.period.status === 'documents'
+                ? `${dueLabel(s.period.due_date)} · ${formatDate(s.period.due_date)}`
+                : PERIOD_STATUS_LABEL[s.period.status]}
             </p>
           </div>
           <p className="mt-1 text-[13.5px] text-muted">{STATUS_TEXT[s.period.status]}</p>
@@ -144,7 +157,11 @@ export default function ClientHome() {
         </Card>
       ) : (
         <Card>
-          <EmptyState icon={CalendarClock} title="Nothing open yet" text="Your accountant opens each month here when it starts." />
+          <EmptyState
+            icon={CalendarClock}
+            title="Nothing open yet"
+            text="Your accountant opens each month here when it starts."
+          />
         </Card>
       )}
 
@@ -152,7 +169,11 @@ export default function ClientHome() {
         <Card>
           <CardHeader
             title={todo.length ? `${todo.length} ${todo.length === 1 ? 'thing' : 'things'} to send` : 'All sent'}
-            description={todo.length ? 'Upload these and they tick off on their own.' : 'Your accountant has everything for this month.'}
+            description={
+              todo.length
+                ? 'Upload these and they tick off on their own.'
+                : 'Your accountant has everything for this month.'
+            }
             action={
               <ButtonLink to="/checklist" variant="ghost" size="sm">
                 Full checklist
@@ -195,7 +216,9 @@ export default function ClientHome() {
             </div>
             {s.lastMessage && (
               <p className="mt-3 line-clamp-2 rounded-lg bg-canvas px-3 py-2 text-[12.5px] text-ink-2">
-                <span className="font-medium">{byId.profile.get(s.lastMessage.author_id)?.full_name.split(' ')[0] ?? 'Someone'}:</span>{' '}
+                <span className="font-medium">
+                  {byId.profile.get(s.lastMessage.author_id)?.full_name.split(' ')[0] ?? 'Someone'}:
+                </span>{' '}
                 {s.lastMessage.body}
               </p>
             )}

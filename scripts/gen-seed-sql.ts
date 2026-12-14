@@ -11,7 +11,8 @@ const base = new Date()
 const d = buildDataset(base)
 
 const q = (v: string | null | undefined) => (v == null ? 'null' : `'${String(v).replace(/'/g, "''")}'`)
-const ago = (isoTime: string) => `now() - interval '${Math.round((base.getTime() - parseISO(isoTime).getTime()) / 1000)} seconds'`
+const ago = (isoTime: string) =>
+  `now() - interval '${Math.round((base.getTime() - parseISO(isoTime).getTime()) / 1000)} seconds'`
 const day = (ymd: string) => `current_date + ${differenceInCalendarDays(parseISO(ymd), startOfDay(base))}`
 const values = (rows: string[]) => rows.map((r) => `  (${r})`).join(',\n') + ';\n'
 
@@ -66,4 +67,6 @@ set session_replication_role = default;
 `
 
 writeFileSync(new URL('../supabase/seed.sql', import.meta.url), sql)
-console.log(`supabase/seed.sql: ${d.clients.length} clients, ${d.profiles.length} people, ${d.documents.length} documents`)
+console.log(
+  `supabase/seed.sql: ${d.clients.length} clients, ${d.profiles.length} people, ${d.documents.length} documents`,
+)

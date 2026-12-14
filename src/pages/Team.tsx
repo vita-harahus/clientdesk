@@ -1,5 +1,16 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Building2, Copy, HelpCircle, MailPlus, Pencil, Plus, ShieldCheck, ShieldOff, Trash2, UserCog } from 'lucide-react'
+import {
+  Building2,
+  Copy,
+  HelpCircle,
+  MailPlus,
+  Pencil,
+  Plus,
+  ShieldCheck,
+  ShieldOff,
+  Trash2,
+  UserCog,
+} from 'lucide-react'
 import { toast } from 'sonner'
 import { useAppData, useMe } from '@/auth/AppData'
 import { api } from '@/lib/api'
@@ -118,7 +129,12 @@ function People() {
             )}
             <RolePill role={p.role} />
             {p.id !== me.id && (
-              <Button size="icon" variant="ghost" aria-label={`Change role of ${p.full_name}`} onClick={() => setEditing(p)}>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={`Change role of ${p.full_name}`}
+                onClick={() => setEditing(p)}
+              >
                 <UserCog />
               </Button>
             )}
@@ -138,7 +154,11 @@ function Invites() {
   const [clientId, setClientId] = useState('')
   const [busy, setBusy] = useState(false)
   const [now] = useState(() => new Date().toISOString())
-  const load = () => api.listInvites().then(setInvites).catch(() => setInvites([]))
+  const load = () =>
+    api
+      .listInvites()
+      .then(setInvites)
+      .catch(() => setInvites([]))
   useEffect(() => {
     load()
   }, [])
@@ -164,7 +184,9 @@ function Invites() {
         <h3 className="flex items-center gap-2 text-[15px] font-semibold">
           <MailPlus className="size-4 text-brand" /> Invite someone
         </h3>
-        <p className="mt-1 text-[12.5px] text-muted">You get a link to send them. It works once and expires in 7 days.</p>
+        <p className="mt-1 text-[12.5px] text-muted">
+          You get a link to send them. It works once and expires in 7 days.
+        </p>
         <form onSubmit={submit} className="mt-4 space-y-3.5">
           <Field label="Email">
             <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
@@ -204,12 +226,17 @@ function Invites() {
                 <div className="min-w-0 flex-1 leading-tight">
                   <p className="truncate text-[13.5px] font-medium">{i.email}</p>
                   <p className="text-[12px] text-muted">
-                    {i.client_id ? clients.find((c) => c.id === i.client_id)?.company_name : ROLE_LABEL[i.role]} · sent {timeAgo(i.created_at)}
+                    {i.client_id ? clients.find((c) => c.id === i.client_id)?.company_name : ROLE_LABEL[i.role]} · sent{' '}
+                    {timeAgo(i.created_at)}
                     {state === 'Waiting' && ` · expires ${formatDate(i.expires_at.slice(0, 10))}`}
                   </p>
                 </div>
                 <RolePill role={i.role} />
-                <span className={`text-[12px] font-medium ${state === 'Joined' ? 'text-ok' : state === 'Expired' ? 'text-faint' : 'text-warn'}`}>{state}</span>
+                <span
+                  className={`text-[12px] font-medium ${state === 'Joined' ? 'text-ok' : state === 'Expired' ? 'text-faint' : 'text-warn'}`}
+                >
+                  {state}
+                </span>
                 {state === 'Waiting' && (
                   <Button size="sm" variant="secondary" onClick={() => copy(inviteUrl(i.token))}>
                     <Copy /> Copy link
@@ -316,7 +343,9 @@ function Faq() {
   return (
     <Card className="overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
-        <p className="text-[13px] text-muted">The client assistant answers only from these notes. Anything else goes to the accountant.</p>
+        <p className="text-[13px] text-muted">
+          The client assistant answers only from these notes. Anything else goes to the accountant.
+        </p>
         <Button size="sm" onClick={() => setEditing({ question: '', answer: '' })}>
           <Plus /> Add
         </Button>
@@ -350,13 +379,27 @@ function Faq() {
           </li>
         ))}
       </ul>
-      <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)} title={editing?.id ? 'Edit note' : 'New note'} className="max-w-lg">
+      <Dialog
+        open={!!editing}
+        onOpenChange={(o) => !o && setEditing(null)}
+        title={editing?.id ? 'Edit note' : 'New note'}
+        className="max-w-lg"
+      >
         <form onSubmit={save} className="space-y-3.5">
           <Field label="Question">
-            <Input value={editing?.question ?? ''} onChange={(e) => setEditing((x) => ({ ...x, question: e.target.value }))} required />
+            <Input
+              value={editing?.question ?? ''}
+              onChange={(e) => setEditing((x) => ({ ...x, question: e.target.value }))}
+              required
+            />
           </Field>
           <Field label="Answer">
-            <Textarea rows={5} value={editing?.answer ?? ''} onChange={(e) => setEditing((x) => ({ ...x, answer: e.target.value }))} required />
+            <Textarea
+              rows={5}
+              value={editing?.answer ?? ''}
+              onChange={(e) => setEditing((x) => ({ ...x, answer: e.target.value }))}
+              required
+            />
           </Field>
           <div className="flex justify-end gap-2 pt-1">
             <Button type="button" variant="secondary" onClick={() => setEditing(null)}>
@@ -374,7 +417,10 @@ export default function Team() {
   const { org } = useAppData()
   return (
     <div className="mx-auto max-w-5xl">
-      <PageHeader title="Team & settings" description={`People, invites, clients and help notes for ${org?.name ?? 'your firm'}.`} />
+      <PageHeader
+        title="Team & settings"
+        description={`People, invites, clients and help notes for ${org?.name ?? 'your firm'}.`}
+      />
       <Tabs defaultValue="people">
         <TabsList className="mb-5">
           <TabsTrigger value="people">People</TabsTrigger>

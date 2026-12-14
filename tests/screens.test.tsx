@@ -59,7 +59,11 @@ describe('screens', () => {
     await signIn('marcus@ledgerline.demo')
     show('/')
     expect(await screen.findByText('My clients')).toBeTruthy()
-    await waitFor(() => expect(screen.getAllByRole('button', { name: /Bakery|Physio|Coffee|Studio|Co|LLC|Inc|&/ }).length).toBeGreaterThan(0))
+    await waitFor(() =>
+      expect(
+        screen.getAllByRole('button', { name: /Bakery|Physio|Coffee|Studio|Co|LLC|Inc|&/ }).length,
+      ).toBeGreaterThan(0),
+    )
     expect(screen.queryByText('Team & settings')).toBeNull()
   })
 
@@ -83,7 +87,9 @@ describe('screens', () => {
   it('client checklist, upload with an AI suggestion, and messages render', async () => {
     await signIn('elena@juniperoak.demo')
     show('/checklist')
-    expect(await screen.findByText('Everything your accountant needs for each month, and where it stands.')).toBeTruthy()
+    expect(
+      await screen.findByText('Everything your accountant needs for each month, and where it stands.'),
+    ).toBeTruthy()
     cleanup()
     show('/upload')
     fireEvent.click(await screen.findByText('gusto_payroll_2026-11.pdf'))

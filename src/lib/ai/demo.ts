@@ -46,7 +46,9 @@ export function demoSort(input: Pick<SortInput, 'file_name' | 'items'>): SortSug
   let confidence = type === 'other' ? 0.2 : strong ? 0.72 : 0.4
   if (pick && strong) confidence += period ? 0.2 : 0.1
   const reasons = [
-    type === 'other' ? 'The file name does not say what it is' : `File name looks like a ${DOC_TYPE_LABEL[type].toLowerCase()}`,
+    type === 'other'
+      ? 'The file name does not say what it is'
+      : `File name looks like a ${DOC_TYPE_LABEL[type].toLowerCase()}`,
     period ? `mentions ${period}` : null,
     pick ? `matches "${pick.title}"` : sameType.length > 1 ? 'several checklist items could fit' : null,
   ].filter(Boolean)
@@ -79,7 +81,11 @@ ${input.accountant_name.split(' ')[0]}`,
   }
 }
 
-const STOP = new Set('a an and are can do does for from how i in is it my of on or the to what when where which who why will with you your'.split(' '))
+const STOP = new Set(
+  'a an and are can do does for from how i in is it my of on or the to what when where which who why will with you your'.split(
+    ' ',
+  ),
+)
 const words = (s: string) =>
   s
     .toLowerCase()
@@ -89,7 +95,8 @@ const words = (s: string) =>
     .map((w) => w.replace(/(ing|ed|es|s)$/, ''))
 
 /** Questions only the accountant should answer: advice, their own numbers, judgment calls. */
-export const ADVICE = /(should i|deduct|write.?off|how much (tax|will|do i owe)|owe|refund|penalt|audit|legal|advice|best way|save on tax|loophole|my numbers|profit|loss)/i
+export const ADVICE =
+  /(should i|deduct|write.?off|how much (tax|will|do i owe)|owe|refund|penalt|audit|legal|advice|best way|save on tax|loophole|my numbers|profit|loss)/i
 
 export function demoAnswer(question: string, faq: { question: string; answer: string }[]): AssistantAnswer {
   if (ADVICE.test(question)) {
@@ -107,7 +114,8 @@ export function demoAnswer(question: string, faq: { question: string; answer: st
   const best = scored[0]
   if (!best || best.score < 2) {
     return {
-      answer: "I couldn't find this in your firm's help notes. Your accountant can answer it; you can send them the question below.",
+      answer:
+        "I couldn't find this in your firm's help notes. Your accountant can answer it; you can send them the question below.",
       sources: [],
       ask_accountant: true,
     }

@@ -64,14 +64,22 @@ Deno.serve(async (req) => {
 
   // RLS returns the client row only if this person may see it. Staff must also have passed 2FA.
   const clientId = String(p.client_id ?? me.client_id ?? '')
-  const { data: client } = await sb.from('clients').select('id, company_name, accountant_id').eq('id', clientId).maybeSingle()
+  const { data: client } = await sb
+    .from('clients')
+    .select('id, company_name, accountant_id')
+    .eq('id', clientId)
+    .maybeSingle()
   if (!client) return json({ error: 'Client not found.' }, 404)
 
   const ctx = { client: new Anthropic(), model }
   try {
     if (action === 'sort_document') {
       const data = typeof p.data === 'string' && p.data.length <= MAX_BASE64 ? p.data : null
-      const { data: periods } = await sb.from('periods').select('id, label').eq('client_id', client.id).neq('status', 'filed')
+      const { data: periods } = await sb
+        .from('periods')
+        .select('id, label')
+        .eq('client_id', client.id)
+        .neq('status', 'filed')
       const labels = new Map((periods ?? []).map((x) => [x.id, x.label]))
       const { data: items } = await sb
         .from('checklist_items')

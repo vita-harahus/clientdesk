@@ -92,7 +92,11 @@ export interface DataApi {
   uploadDocument(input: NewDocumentInput): Promise<DocumentRow>
   openDocument(id: string): Promise<OpenedDocument>
   sortDocument(id: string, itemId: string): Promise<void>
-  reviewItem(itemId: string, status: Extract<ItemStatus, 'verified' | 'needs_replacement' | 'received'>, note?: string): Promise<void>
+  reviewItem(
+    itemId: string,
+    status: Extract<ItemStatus, 'verified' | 'needs_replacement' | 'received'>,
+    note?: string,
+  ): Promise<void>
   addChecklistItem(periodId: string, input: { title: string; doc_type: DocType; required: boolean }): Promise<void>
   removeChecklistItem(itemId: string): Promise<void>
   createPeriod(clientId: string, input: { label: string; due_date: string }): Promise<Period>

@@ -17,13 +17,13 @@ npm run dev
 
 Open http://localhost:5173 and pick a demo account. No accounts, keys or servers needed: in demo mode the data and files live in your browser, and **Reset demo** in the sidebar brings everything back.
 
-| Account                     | Role        | What they see                                              |
-| --------------------------- | ----------- | ---------------------------------------------------------- |
-| `admin@ledgerline.demo`     | Firm admin  | Every client, team and invites, audit log                  |
-| `marcus@ledgerline.demo`    | Accountant  | Only the 5 clients assigned to Marcus                      |
-| `elena@juniperoak.demo`     | Client      | Juniper & Oak Bakery: checklist, uploads, messages         |
-| `sam@northsidephysio.demo`  | Client      | Northside Physio, a client with overdue documents          |
-| `admin@brightbook.demo`     | Firm admin  | A second firm, to show the walls between firms             |
+| Account                    | Role       | What they see                                      |
+| -------------------------- | ---------- | -------------------------------------------------- |
+| `admin@ledgerline.demo`    | Firm admin | Every client, team and invites, audit log          |
+| `marcus@ledgerline.demo`   | Accountant | Only the 5 clients assigned to Marcus              |
+| `elena@juniperoak.demo`    | Client     | Juniper & Oak Bakery: checklist, uploads, messages |
+| `sam@northsidephysio.demo` | Client     | Northside Physio, a client with overdue documents  |
+| `admin@brightbook.demo`    | Firm admin | A second firm, to show the walls between firms     |
 
 Password for all of them: `demo1234`.
 
@@ -48,11 +48,11 @@ A small bookkeeping firm closes the books for a few dozen businesses every month
 
 ## AI features (a person always confirms)
 
-| Feature           | Who uses it | What it does                                                                  |
-| ----------------- | ----------- | ----------------------------------------------------------------------------- |
-| Sort upload       | Client      | Reads the file name and type, suggests the checklist item and document type   |
-| Draft reminder    | Accountant  | Writes a polite reminder listing exactly what is missing; editable before send |
-| Quick questions   | Client      | Answers from the firm's help notes; anything else becomes a message to the accountant |
+| Feature         | Who uses it | What it does                                                                          |
+| --------------- | ----------- | ------------------------------------------------------------------------------------- |
+| Sort upload     | Client      | Reads the file name and type, suggests the checklist item and document type           |
+| Draft reminder  | Accountant  | Writes a polite reminder listing exactly what is missing; editable before send        |
+| Quick questions | Client      | Answers from the firm's help notes; anything else becomes a message to the accountant |
 
 In demo mode these run as simple rules in the browser. With Supabase they run in the `ai` Edge Function through the Claude API, with structured output checked against a schema. The model is set by the `ANTHROPIC_MODEL` secret.
 
@@ -99,15 +99,15 @@ All colours, fonts, radii and shadows are design tokens in `src/index.css` (the 
 
 ## Scripts
 
-| Command                 | What it does                                 |
-| ----------------------- | -------------------------------------------- |
-| `npm run dev`           | Start the app                                |
-| `npm run build`         | Type-check and build                         |
-| `npm test`              | App, rules and screen tests                  |
-| `npm run test:rls`      | Access checks against a throwaway Postgres   |
-| `npm run typecheck`     | App and Edge Function types                  |
-| `npm run lint`          | Lint with oxlint                             |
-| `npm run screenshots`   | Save case screenshots to `docs/screenshots/` |
+| Command               | What it does                                 |
+| --------------------- | -------------------------------------------- |
+| `npm run dev`         | Start the app                                |
+| `npm run build`       | Type-check and build                         |
+| `npm test`            | App, rules and screen tests                  |
+| `npm run test:rls`    | Access checks against a throwaway Postgres   |
+| `npm run typecheck`   | App and Edge Function types                  |
+| `npm run lint`        | Lint with oxlint                             |
+| `npm run screenshots` | Save case screenshots to `docs/screenshots/` |
 
 Screenshots need a browser once: `npx playwright install chromium`. `npm run test:rls` needs Postgres 15+ installed locally (see `scripts/test-rls.sh`).
 

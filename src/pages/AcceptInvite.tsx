@@ -80,7 +80,11 @@ export default function AcceptInvite() {
               <MailX className="size-5" />
             </span>
             <h1 className="text-[17px] font-semibold">
-              {invite?.status === 'accepted' ? 'This invite was already used' : invite?.status === 'expired' ? 'This invite has expired' : 'Invite not found'}
+              {invite?.status === 'accepted'
+                ? 'This invite was already used'
+                : invite?.status === 'expired'
+                  ? 'This invite has expired'
+                  : 'Invite not found'}
             </h1>
             <p className="mt-1 text-[13px] text-muted">Ask your accountant to send a new invite link.</p>
             <ButtonLink to="/login" variant="secondary" className="mt-5">
@@ -107,7 +111,14 @@ export default function AcceptInvite() {
               <Input value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" autoFocus />
             </Field>
             <Field label="Choose a password" hint="At least 8 characters.">
-              <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} autoComplete="new-password" />
+              <Input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={8}
+                autoComplete="new-password"
+              />
             </Field>
             {invite.role !== 'client' && (
               <p className="rounded-lg bg-canvas px-3 py-2 text-[12.5px] text-muted">

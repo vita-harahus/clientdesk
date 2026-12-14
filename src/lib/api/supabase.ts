@@ -4,7 +4,17 @@
  * This file only calls Supabase; it never decides who may see what.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import type { AuditEntry, ChecklistItem, Client, DocumentRow, FaqEntry, Invite, Message, Period, Profile } from '../types'
+import type {
+  AuditEntry,
+  ChecklistItem,
+  Client,
+  DocumentRow,
+  FaqEntry,
+  Invite,
+  Message,
+  Period,
+  Profile,
+} from '../types'
 import { AccessDeniedError, type DataApi, type InviteInfo, type Session, type SignInStep } from './types'
 
 const BUCKET = 'documents'
@@ -132,9 +142,7 @@ export function createSupabaseApi(url: string, key: string): DataApi & { client:
       return check(await sb.from('documents').select('*').order('created_at', { ascending: false })) as DocumentRow[]
     },
     async listMessages(clientId) {
-      return check(
-        await sb.from('messages').select('*').eq('client_id', clientId).order('created_at'),
-      ) as Message[]
+      return check(await sb.from('messages').select('*').eq('client_id', clientId).order('created_at')) as Message[]
     },
     async listLatestMessages() {
       const rows = check(
@@ -144,7 +152,9 @@ export function createSupabaseApi(url: string, key: string): DataApi & { client:
       return rows.filter((m) => (seen.has(m.client_id) ? false : (seen.add(m.client_id), true)))
     },
     async listAudit(limit = 300) {
-      return check(await sb.from('audit_log').select('*').order('created_at', { ascending: false }).limit(limit)) as AuditEntry[]
+      return check(
+        await sb.from('audit_log').select('*').order('created_at', { ascending: false }).limit(limit),
+      ) as AuditEntry[]
     },
     async listFaq() {
       return check(await sb.from('faq_entries').select('*').order('question')) as FaqEntry[]
@@ -218,7 +228,11 @@ export function createSupabaseApi(url: string, key: string): DataApi & { client:
     },
     async sendMessage(clientId, body) {
       return check(
-        await sb.from('messages').insert({ client_id: clientId, author_id: await uid(), body }).select().single(),
+        await sb
+          .from('messages')
+          .insert({ client_id: clientId, author_id: await uid(), body })
+          .select()
+          .single(),
       ) as Message
     },
     async assignAccountant(clientId, accountantId) {
@@ -230,7 +244,11 @@ export function createSupabaseApi(url: string, key: string): DataApi & { client:
     async createClient({ company_name, industry, accountant_id }) {
       const me = await myProfile()
       return check(
-        await sb.from('clients').insert({ org_id: me?.org_id, company_name, industry, accountant_id }).select().single(),
+        await sb
+          .from('clients')
+          .insert({ org_id: me?.org_id, company_name, industry, accountant_id })
+          .select()
+          .single(),
       ) as Client
     },
     async createInvite({ email, role, client_id }) {

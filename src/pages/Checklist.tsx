@@ -29,7 +29,12 @@ export default function Checklist() {
         description="Everything your accountant needs for each month, and where it stands."
         actions={
           list.length > 1 && (
-            <Select value={period?.id} onChange={(e) => setPeriodId(e.target.value)} aria-label="Month" className="w-full sm:w-48">
+            <Select
+              value={period?.id}
+              onChange={(e) => setPeriodId(e.target.value)}
+              aria-label="Month"
+              className="w-full sm:w-48"
+            >
               {list.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.label}
@@ -52,7 +57,8 @@ export default function Checklist() {
             </div>
             <p className="flex items-center gap-1.5 text-[13px] text-muted">
               <CalendarClock className="size-4" />
-              {period.status === 'documents' ? dueLabel(period.due_date) : 'Documents were due'} · {formatDate(period.due_date)}
+              {period.status === 'documents' ? dueLabel(period.due_date) : 'Documents were due'} ·{' '}
+              {formatDate(period.due_date)}
             </p>
           </div>
           <ul className="divide-y divide-line">
@@ -65,7 +71,9 @@ export default function Checklist() {
                     <div className="min-w-0 flex-1">
                       <p className="text-[14px] font-medium">
                         {i.title}
-                        {!i.required && <span className="ml-2 text-[12px] font-normal text-muted">if you have one</span>}
+                        {!i.required && (
+                          <span className="ml-2 text-[12px] font-normal text-muted">if you have one</span>
+                        )}
                       </p>
                       <p className="mt-0.5 text-[12.5px] text-muted">{DOC_TYPE_LABEL[i.doc_type]}</p>
                       {i.note && <p className="mt-1 text-[12.5px] text-danger">{i.note}</p>}
@@ -93,7 +101,9 @@ export default function Checklist() {
       {unsorted.length > 0 && (
         <Card className="mt-5 p-5">
           <h3 className="text-[14px] font-semibold">Waiting for your accountant to sort</h3>
-          <p className="mt-0.5 text-[12.5px] text-muted">You weren't sure where these go, so your accountant will file them.</p>
+          <p className="mt-0.5 text-[12.5px] text-muted">
+            You weren't sure where these go, so your accountant will file them.
+          </p>
           <div className="mt-3 space-y-2.5">
             {unsorted.map((d) => (
               <DocLine key={d.id} doc={d} />

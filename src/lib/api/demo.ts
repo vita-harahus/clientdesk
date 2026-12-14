@@ -5,7 +5,15 @@
  * an accountant or the admin of the other firm shows exactly what that person would see.
  */
 import { buildDataset, DEMO_PASSWORD, type Dataset } from '../seed'
-import { canMovePeriod, canSeeClient, canSeeProfile, isStaff, can, ROLE_LABEL, PERIOD_STATUS_LABEL } from '../permissions'
+import {
+  canMovePeriod,
+  canSeeClient,
+  canSeeProfile,
+  isStaff,
+  can,
+  ROLE_LABEL,
+  PERIOD_STATUS_LABEL,
+} from '../permissions'
 import { newSecret, otpauthUrl, verifyTotp } from '../totp'
 import type { Client, Invite, Profile } from '../types'
 import { demoFiles } from './files'
@@ -83,7 +91,8 @@ export function createDemoApi(): DataApi {
       return null
     }
   }
-  const writeSession = (s: DemoSession | null) => (s ? store.set(SESSION_KEY, JSON.stringify(s)) : store.remove(SESSION_KEY))
+  const writeSession = (s: DemoSession | null) =>
+    s ? store.set(SESSION_KEY, JSON.stringify(s)) : store.remove(SESSION_KEY)
 
   /** The signed-in person. Staff must have finished two-step sign-in (like RLS checking aal2). */
   const me = (): Profile => {
@@ -116,8 +125,24 @@ export function createDemoApi(): DataApi {
     if (!item) throw new AccessDeniedError('Checklist item not found.')
     return { item, ...periodClient(u, item.period_id) }
   }
-  const log = (u: Profile | null, org: string, action: string, entity: string, entityId: string | null, detail: string) =>
-    db.audit_log.unshift({ id: newId(), org_id: org, user_id: u?.id ?? null, action, entity, entity_id: entityId, detail, created_at: nowISO() })
+  const log = (
+    u: Profile | null,
+    org: string,
+    action: string,
+    entity: string,
+    entityId: string | null,
+    detail: string,
+  ) =>
+    db.audit_log.unshift({
+      id: newId(),
+      org_id: org,
+      user_id: u?.id ?? null,
+      action,
+      entity,
+      entity_id: entityId,
+      detail,
+      created_at: nowISO(),
+    })
   const staffOnly = (u: Profile) => {
     if (!isStaff(u.role)) throw new AccessDeniedError()
   }
@@ -141,7 +166,10 @@ export function createDemoApi(): DataApi {
     role: inv.role,
     org_name: db.organizations.find((o) => o.id === inv.org_id)?.name ?? '',
     company_name: inv.client_id ? (clientOf(inv.client_id)?.company_name ?? null) : null,
-    status: (inv.accepted_at ? 'accepted' : inv.expires_at < nowISO() ? 'expired' : 'valid') as 'valid' | 'expired' | 'accepted',
+    status: (inv.accepted_at ? 'accepted' : inv.expires_at < nowISO() ? 'expired' : 'valid') as
+      | 'valid'
+      | 'expired'
+      | 'accepted',
   })
 
   return {
@@ -159,7 +187,8 @@ export function createDemoApi(): DataApi {
       await delay(200)
       const u = pending()
       const secret = db.mfa_secrets[u.id]
-      if (!secret || !(await verifyTotp(secret, code))) throw new Error('That code did not work. Check the time on your phone and try again.')
+      if (!secret || !(await verifyTotp(secret, code)))
+        throw new Error('That code did not work. Check the time on your phone and try again.')
       writeSession({ uid: u.id, aal: 'aal2' })
       if (u.org_id) log(u, u.org_id, 'auth.signed_in', 'profile', u.id, 'Signed in with password + authenticator code')
       save()
@@ -173,7 +202,8 @@ export function createDemoApi(): DataApi {
     async finishMfaEnroll(code) {
       const s = readSession()
       const u = pending()
-      if (!s?.enrollSecret || !(await verifyTotp(s.enrollSecret, code))) throw new Error('That code did not work. Try the newest code.')
+      if (!s?.enrollSecret || !(await verifyTotp(s.enrollSecret, code)))
+        throw new Error('That code did not work. Try the newest code.')
       db.mfa_secrets[u.id] = s.enrollSecret
       db.profiles = db.profiles.map((p) => (p.id === u.id ? { ...p, mfa_enabled: true } : p))
       writeSession({ uid: u.id, aal: 'aal2' })
@@ -212,9 +242,11 @@ export function createDemoApi(): DataApi {
       const inv = db.invites.find((i) => i.token === token)
       if (!inv) throw new Error('This invite link is not valid.')
       const info = inviteInfo(inv)
-      if (info.status !== 'valid') throw new Error(info.status === 'expired' ? 'This invite has expired.' : 'This invite was already used.')
+      if (info.status !== 'valid')
+        throw new Error(info.status === 'expired' ? 'This invite has expired.' : 'This invite was already used.')
       if (password.length < 8) throw new Error('Use at least 8 characters for the password.')
-      if (db.profiles.some((p) => p.email === inv.email)) throw new Error('An account with this email already exists. Sign in instead.')
+      if (db.profiles.some((p) => p.email === inv.email))
+        throw new Error('An account with this email already exists. Sign in instead.')
       // The role comes from the invite on the server side, never from the form.
       const p: Profile = {
         id: newId(),
@@ -278,7 +310,9 @@ export function createDemoApi(): DataApi {
     async listMessages(clientId) {
       const u = me()
       visibleClient(u, clientId)
-      return db.messages.filter((m) => m.client_id === clientId).sort((a, b) => a.created_at.localeCompare(b.created_at))
+      return db.messages
+        .filter((m) => m.client_id === clientId)
+        .sort((a, b) => a.created_at.localeCompare(b.created_at))
     },
     async listLatestMessages() {
       const u = me()
@@ -343,7 +377,14 @@ export function createDemoApi(): DataApi {
         item.status = 'received'
         item.note = ''
       }
-      log(u, client.org_id, 'document.uploaded', 'document', id, `${safeName}${item ? ` → ${item.title}` : ' (unsorted)'}`)
+      log(
+        u,
+        client.org_id,
+        'document.uploaded',
+        'document',
+        id,
+        `${safeName}${item ? ` → ${item.title}` : ' (unsorted)'}`,
+      )
       save()
       return doc
     },
@@ -380,7 +421,14 @@ export function createDemoApi(): DataApi {
       item.status = status
       item.note = status === 'needs_replacement' ? note.trim() || 'Please upload a clearer copy.' : ''
       const what = status === 'verified' ? 'verified' : status === 'received' ? 'reopened' : 'replacement requested'
-      log(u, client.org_id, `document.${status === 'needs_replacement' ? 'replacement_requested' : status}`, 'checklist_item', itemId, `${item.title} (${period.label}) ${what}`)
+      log(
+        u,
+        client.org_id,
+        `document.${status === 'needs_replacement' ? 'replacement_requested' : status}`,
+        'checklist_item',
+        itemId,
+        `${item.title} (${period.label}) ${what}`,
+      )
       save()
     },
     async addChecklistItem(periodId, input) {
@@ -388,7 +436,16 @@ export function createDemoApi(): DataApi {
       staffOnly(u)
       const { client, period } = periodClient(u, periodId)
       const sort = Math.max(-1, ...db.checklist_items.filter((i) => i.period_id === periodId).map((i) => i.sort)) + 1
-      db.checklist_items.push({ id: newId(), period_id: periodId, title: input.title.trim(), doc_type: input.doc_type, required: input.required, status: 'missing', note: '', sort })
+      db.checklist_items.push({
+        id: newId(),
+        period_id: periodId,
+        title: input.title.trim(),
+        doc_type: input.doc_type,
+        required: input.required,
+        status: 'missing',
+        note: '',
+        sort,
+      })
       log(u, client.org_id, 'checklist.item_added', 'period', periodId, `${input.title} added to ${period.label}`)
       save()
     },
@@ -396,7 +453,8 @@ export function createDemoApi(): DataApi {
       const u = me()
       staffOnly(u)
       const { item, client, period } = itemCtx(u, itemId)
-      if (db.documents.some((d) => d.item_id === itemId)) throw new Error('This item already has files. Mark it as not needed instead.')
+      if (db.documents.some((d) => d.item_id === itemId))
+        throw new Error('This item already has files. Mark it as not needed instead.')
       db.checklist_items = db.checklist_items.filter((i) => i.id !== itemId)
       log(u, client.org_id, 'checklist.item_removed', 'period', period.id, `${item.title} removed from ${period.label}`)
       save()
@@ -405,8 +463,17 @@ export function createDemoApi(): DataApi {
       const u = me()
       staffOnly(u)
       const client = visibleClient(u, clientId)
-      const previous = db.periods.filter((p) => p.client_id === clientId).sort((a, b) => b.created_at.localeCompare(a.created_at))[0]
-      const period = { id: newId(), client_id: clientId, label: label.trim(), status: 'documents' as const, due_date, created_at: nowISO() }
+      const previous = db.periods
+        .filter((p) => p.client_id === clientId)
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))[0]
+      const period = {
+        id: newId(),
+        client_id: clientId,
+        label: label.trim(),
+        status: 'documents' as const,
+        due_date,
+        created_at: nowISO(),
+      }
       db.periods.push(period)
       // Start from the same checklist as last time.
       const template = previous ? db.checklist_items.filter((i) => i.period_id === previous.id) : []
@@ -422,7 +489,14 @@ export function createDemoApi(): DataApi {
       if (!canMovePeriod(u.role, period.status, to)) throw new AccessDeniedError('This status change is not allowed.')
       const from = period.status
       period.status = to
-      log(u, client.org_id, 'period.status_changed', 'period', periodId, `${period.label}: ${PERIOD_STATUS_LABEL[from]} → ${PERIOD_STATUS_LABEL[to]}`)
+      log(
+        u,
+        client.org_id,
+        'period.status_changed',
+        'period',
+        periodId,
+        `${period.label}: ${PERIOD_STATUS_LABEL[from]} → ${PERIOD_STATUS_LABEL[to]}`,
+      )
       save()
     },
     async sendMessage(clientId, body) {
@@ -440,10 +514,18 @@ export function createDemoApi(): DataApi {
       adminOnly(u)
       const client = visibleClient(u, clientId)
       const acc = db.profiles.find((p) => p.id === accountantId)
-      if (!acc || acc.org_id !== u.org_id || !isStaff(acc.role)) throw new AccessDeniedError('Pick an accountant from your firm.')
+      if (!acc || acc.org_id !== u.org_id || !isStaff(acc.role))
+        throw new AccessDeniedError('Pick an accountant from your firm.')
       const before = db.profiles.find((p) => p.id === client.accountant_id)?.full_name ?? 'nobody'
       client.accountant_id = accountantId
-      log(u, client.org_id, 'client.accountant_changed', 'client', clientId, `${client.company_name}: ${before} → ${acc.full_name}`)
+      log(
+        u,
+        client.org_id,
+        'client.accountant_changed',
+        'client',
+        clientId,
+        `${client.company_name}: ${before} → ${acc.full_name}`,
+      )
       save()
     },
     async setRole(userId, role, clientId) {
@@ -459,13 +541,27 @@ export function createDemoApi(): DataApi {
       const before = p.role
       p.role = role
       p.client_id = role === 'client' ? clientId : null
-      log(u, u.org_id!, 'user.role_changed', 'profile', userId, `${p.full_name}: ${ROLE_LABEL[before]} → ${ROLE_LABEL[role]}`)
+      log(
+        u,
+        u.org_id!,
+        'user.role_changed',
+        'profile',
+        userId,
+        `${p.full_name}: ${ROLE_LABEL[before]} → ${ROLE_LABEL[role]}`,
+      )
       save()
     },
     async createClient({ company_name, industry, accountant_id }) {
       const u = me()
       adminOnly(u)
-      const c: Client = { id: newId(), org_id: u.org_id!, company_name: company_name.trim(), industry: industry.trim(), accountant_id, created_at: nowISO() }
+      const c: Client = {
+        id: newId(),
+        org_id: u.org_id!,
+        company_name: company_name.trim(),
+        industry: industry.trim(),
+        accountant_id,
+        created_at: nowISO(),
+      }
       db.clients.push(c)
       log(u, c.org_id, 'client.created', 'client', c.id, c.company_name)
       save()

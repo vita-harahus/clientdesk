@@ -3,7 +3,13 @@ import { buildDataset } from '@/lib/seed'
 import { caseloadOrder, currentPeriod, summarize } from '@/lib/derive'
 
 const d = buildDataset(new Date('2026-12-14T09:00:00'))
-const data = { periods: d.periods, items: d.checklist_items, documents: d.documents, profiles: d.profiles, latest: d.messages }
+const data = {
+  periods: d.periods,
+  items: d.checklist_items,
+  documents: d.documents,
+  profiles: d.profiles,
+  latest: d.messages,
+}
 
 describe('client summaries', () => {
   it('current period is the newest one that is not filed', () => {

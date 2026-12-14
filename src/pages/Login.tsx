@@ -128,9 +128,7 @@ export function CodeStep({
           <div className="min-w-0 text-[12.5px] text-muted">
             <p>1. Scan this with Google Authenticator, 1Password or any authenticator app.</p>
             <p className="mt-1">2. Type the code it shows.</p>
-            {enroll && (
-              <p className="mt-2 break-all font-mono text-[11px] text-faint">Key: {enroll.secret}</p>
-            )}
+            {enroll && <p className="mt-2 break-all font-mono text-[11px] text-faint">Key: {enroll.secret}</p>}
           </div>
         </div>
       )}
@@ -179,7 +177,14 @@ export default function Login() {
   const [error, setError] = useState('')
 
   if (user && !step) return <Navigate to={homeFor(user.role)} replace />
-  const codeStep = step === 'mfa_challenge' || step === 'mfa_enroll' ? step : pendingMfa ? (pendingMfa.mfa_enabled ? 'mfa_challenge' : 'mfa_enroll') : null
+  const codeStep =
+    step === 'mfa_challenge' || step === 'mfa_enroll'
+      ? step
+      : pendingMfa
+        ? pendingMfa.mfa_enabled
+          ? 'mfa_challenge'
+          : 'mfa_enroll'
+        : null
 
   const finish = async () => {
     await reloadSession()
@@ -283,7 +288,13 @@ export default function Login() {
                   </Field>
                 )}
                 <Field label="Email">
-                  <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+                  <Input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    autoComplete="email"
+                  />
                 </Field>
                 <Field label="Password" hint={tab === 'signup' ? 'At least 8 characters.' : undefined}>
                   <Input

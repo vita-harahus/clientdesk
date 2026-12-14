@@ -55,7 +55,8 @@ export function summarize(
     replace,
     verified,
     unsorted: data.documents.filter((d) => d.client_id === client.id && !d.item_id),
-    overdue: !!period && period.status === 'documents' && daysLeft !== null && daysLeft < 0 && missing.some((i) => i.required),
+    overdue:
+      !!period && period.status === 'documents' && daysLeft !== null && daysLeft < 0 && missing.some((i) => i.required),
     daysLeft,
     accountant: data.profiles.find((p) => p.id === client.accountant_id),
     lastMessage: data.latest.find((m) => m.client_id === client.id),

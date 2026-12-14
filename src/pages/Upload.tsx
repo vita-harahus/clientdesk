@@ -74,7 +74,9 @@ export default function UploadPage() {
         })
           .then((s) =>
             setQueue((q) =>
-              q.map((p) => (p.key === key ? { ...p, status: 'ready', suggestion: s, itemId: preset ?? s.item_id ?? NOT_SURE } : p)),
+              q.map((p) =>
+                p.key === key ? { ...p, status: 'ready', suggestion: s, itemId: preset ?? s.item_id ?? NOT_SURE } : p,
+              ),
             ),
           )
           .catch(() => patch(key, { status: 'ready' }))
@@ -94,7 +96,13 @@ export default function UploadPage() {
         file_name: p.file.name,
         mime: p.file.type || 'application/octet-stream',
         ai: s
-          ? { ai_type: s.doc_type, ai_period: s.period_label, ai_confidence: s.confidence, ai_item_id: s.item_id, ai_reason: s.reason }
+          ? {
+              ai_type: s.doc_type,
+              ai_period: s.period_label,
+              ai_confidence: s.confidence,
+              ai_item_id: s.item_id,
+              ai_reason: s.reason,
+            }
           : null,
       })
       patch(p.key, { status: 'done' })
@@ -113,7 +121,10 @@ export default function UploadPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader title="Upload documents" description="Drop files in. We suggest where each one belongs, and you confirm before it's filed." />
+      <PageHeader
+        title="Upload documents"
+        description="Drop files in. We suggest where each one belongs, and you confirm before it's filed."
+      />
 
       <div
         onDragOver={(e) => {
@@ -135,7 +146,9 @@ export default function UploadPage() {
           <CloudUpload className="size-6" />
         </span>
         <p className="mt-3 font-medium">Drag files here, or tap to choose</p>
-        <p className="mt-1 text-[12.5px] text-muted">PDF, photos, spreadsheets · up to 20 MB each · phone photos of receipts are fine</p>
+        <p className="mt-1 text-[12.5px] text-muted">
+          PDF, photos, spreadsheets · up to 20 MB each · phone photos of receipts are fine
+        </p>
         <input
           ref={input}
           type="file"
@@ -205,12 +218,19 @@ export default function UploadPage() {
                       </p>
                       <p className="mt-0.5 text-[12.5px] text-ink-2">{p.suggestion.reason}</p>
                       {!p.suggestion.item_id && !preset && (
-                        <p className="mt-1 text-[12.5px] text-ink-2">Not sure enough to choose for you. Pick an item, or leave it for your accountant.</p>
+                        <p className="mt-1 text-[12.5px] text-ink-2">
+                          Not sure enough to choose for you. Pick an item, or leave it for your accountant.
+                        </p>
                       )}
                     </div>
                   )}
                   <div className="flex flex-col gap-2 sm:flex-row">
-                    <Select value={p.itemId} onChange={(e) => patch(p.key, { itemId: e.target.value })} aria-label="Checklist item" className="flex-1">
+                    <Select
+                      value={p.itemId}
+                      onChange={(e) => patch(p.key, { itemId: e.target.value })}
+                      aria-label="Checklist item"
+                      className="flex-1"
+                    >
                       <option value={NOT_SURE}>Not sure: let my accountant sort it</option>
                       {open.map((i) => (
                         <option key={i.id} value={i.id}>
@@ -232,7 +252,9 @@ export default function UploadPage() {
               {p.status === 'done' && (
                 <p className="mt-3 flex items-center gap-2 text-[13px] text-ok">
                   <CheckCircle2 className="size-4" />
-                  {p.itemId ? `Filed under ${open.find((i) => i.id === p.itemId)?.title}` : 'Sent to your accountant to sort'}
+                  {p.itemId
+                    ? `Filed under ${open.find((i) => i.id === p.itemId)?.title}`
+                    : 'Sent to your accountant to sort'}
                 </p>
               )}
             </Card>

@@ -64,6 +64,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, [refresh])
 
   useEffect(() => {
+    // Loads the session from the API once on mount; the state updates happen after the request resolves.
+    // oxlint-disable-next-line react/set-state-in-effect
     reloadSession()
       .catch(() => setSession(null))
       .finally(() => setBooting(false))

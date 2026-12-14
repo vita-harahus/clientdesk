@@ -5,6 +5,15 @@ import { webcrypto } from 'node:crypto'
 if (!globalThis.crypto?.subtle) Object.defineProperty(globalThis, 'crypto', { value: webcrypto, configurable: true })
 if (!window.matchMedia)
   window.matchMedia = (q: string) =>
-    ({ matches: false, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false }) as MediaQueryList
+    ({
+      matches: false,
+      media: q,
+      onchange: null,
+      addListener() {},
+      removeListener() {},
+      addEventListener() {},
+      removeEventListener() {},
+      dispatchEvent: () => false,
+    }) as MediaQueryList
 Element.prototype.scrollIntoView ??= function () {}
 URL.createObjectURL = () => 'blob:test'

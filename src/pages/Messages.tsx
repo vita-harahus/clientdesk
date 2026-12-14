@@ -59,7 +59,11 @@ function Thread({ clientId }: { clientId: string }) {
       <div className="scrollbar-thin min-h-0 flex-1 space-y-4 overflow-y-auto overflow-x-hidden px-4 py-5 sm:px-6">
         {messages === null && <p className="text-[13px] text-muted">Loading…</p>}
         {messages?.length === 0 && (
-          <EmptyState icon={MessageSquare} title="No messages yet" text="Questions about documents go here, so nothing gets lost in email." />
+          <EmptyState
+            icon={MessageSquare}
+            title="No messages yet"
+            text="Questions about documents go here, so nothing gets lost in email."
+          />
         )}
         {messages?.map((m) => {
           const author = byId.profile.get(m.author_id)
@@ -69,7 +73,8 @@ function Thread({ clientId }: { clientId: string }) {
               <Avatar name={author?.full_name ?? '?'} size={30} />
               <div className={cn('min-w-0 max-w-[78%]', mine && 'text-right')}>
                 <p className="mb-1 text-[11.5px] text-muted">
-                  {mine ? 'You' : (author?.full_name ?? 'Former team member')} · <span title={formatDateTime(m.created_at)}>{timeAgo(m.created_at)}</span>
+                  {mine ? 'You' : (author?.full_name ?? 'Former team member')} ·{' '}
+                  <span title={formatDateTime(m.created_at)}>{timeAgo(m.created_at)}</span>
                 </p>
                 <div
                   className={cn(
@@ -120,8 +125,13 @@ export default function Messages() {
     const acc = client?.accountant_id ? byId.profile.get(client.accountant_id) : undefined
     return (
       <div className="mx-auto max-w-3xl">
-        <PageHeader title="Messages" description={acc ? `With ${acc.full_name}, your accountant` : 'With your accountant'} />
-        <Card className="h-[calc(100vh-220px)] min-h-[420px] overflow-hidden">{client && <Thread clientId={client.id} />}</Card>
+        <PageHeader
+          title="Messages"
+          description={acc ? `With ${acc.full_name}, your accountant` : 'With your accountant'}
+        />
+        <Card className="h-[calc(100vh-220px)] min-h-[420px] overflow-hidden">
+          {client && <Thread clientId={client.id} />}
+        </Card>
       </div>
     )
   }
@@ -146,7 +156,10 @@ export default function Messages() {
               <li key={c.id}>
                 <Link
                   to={`/messages/${c.id}`}
-                  className={cn('block border-b border-line px-4 py-3 hover:bg-canvas', active?.id === c.id && 'bg-brand-50')}
+                  className={cn(
+                    'block border-b border-line px-4 py-3 hover:bg-canvas',
+                    active?.id === c.id && 'bg-brand-50',
+                  )}
                 >
                   <p className="flex items-baseline justify-between gap-2">
                     <span className="truncate text-[13.5px] font-medium">{c.company_name}</span>
@@ -162,7 +175,11 @@ export default function Messages() {
           {active ? (
             <>
               <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-                <button onClick={() => navigate('/messages')} className="rounded-md p-1 text-muted hover:bg-line-2 md:hidden" aria-label="Back">
+                <button
+                  onClick={() => navigate('/messages')}
+                  className="rounded-md p-1 text-muted hover:bg-line-2 md:hidden"
+                  aria-label="Back"
+                >
                   <ArrowLeft className="size-4" />
                 </button>
                 <Link to={`/clients/${active.id}`} className="min-w-0 truncate font-medium hover:text-brand">

@@ -42,7 +42,9 @@ describe('sign-in', () => {
   it('a new staff member must set up an authenticator first', async () => {
     const inv = await api.getInvite('demo-invite-accountant')
     expect(inv?.status).toBe('valid')
-    expect(await api.acceptInvite('demo-invite-accountant', { full_name: 'Jordan Lee', password: 'longenough1' })).toBe('mfa_enroll')
+    expect(await api.acceptInvite('demo-invite-accountant', { full_name: 'Jordan Lee', password: 'longenough1' })).toBe(
+      'mfa_enroll',
+    )
     await expect(api.listClients()).rejects.toBeInstanceOf(AccessDeniedError)
     const { secret } = await api.startMfaEnroll()
     await api.finishMfaEnroll(await totp(secret))
@@ -161,7 +163,11 @@ describe('documents and the audit log', () => {
     const foreignItem = items.find((i) => i.period_id === foreignPeriod.id)!
     const otherClient = clients.find((c) => c.id !== elena.client_id)!
     const base = { file: new Blob(['x']), file_name: 'x.pdf', mime: 'application/pdf', ai: null }
-    await expect(api.uploadDocument({ ...base, client_id: otherClient.id, item_id: null })).rejects.toBeInstanceOf(AccessDeniedError)
-    await expect(api.uploadDocument({ ...base, client_id: elena.client_id!, item_id: foreignItem.id })).rejects.toThrow()
+    await expect(api.uploadDocument({ ...base, client_id: otherClient.id, item_id: null })).rejects.toBeInstanceOf(
+      AccessDeniedError,
+    )
+    await expect(
+      api.uploadDocument({ ...base, client_id: elena.client_id!, item_id: foreignItem.id }),
+    ).rejects.toThrow()
   })
 })

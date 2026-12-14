@@ -12,10 +12,25 @@ import { PageHeader } from '@/components/layout/AppShell'
 
 const GROUPS: { key: string; label: string; icon: LucideIcon; match: (a: string) => boolean }[] = [
   { key: 'opened', label: 'Files opened', icon: Eye, match: (a) => a === 'document.opened' },
-  { key: 'documents', label: 'Uploads and reviews', icon: FileUp, match: (a) => a.startsWith('document.') && a !== 'document.opened' },
-  { key: 'books', label: 'Months and checklists', icon: ListChecks, match: (a) => a.startsWith('period.') || a.startsWith('checklist.') },
+  {
+    key: 'documents',
+    label: 'Uploads and reviews',
+    icon: FileUp,
+    match: (a) => a.startsWith('document.') && a !== 'document.opened',
+  },
+  {
+    key: 'books',
+    label: 'Months and checklists',
+    icon: ListChecks,
+    match: (a) => a.startsWith('period.') || a.startsWith('checklist.'),
+  },
   { key: 'access', label: 'Sign-ins', icon: KeyRound, match: (a) => a.startsWith('auth.') },
-  { key: 'people', label: 'People and access', icon: Users, match: (a) => a.startsWith('user.') || a.startsWith('invite.') || a.startsWith('client.') },
+  {
+    key: 'people',
+    label: 'People and access',
+    icon: Users,
+    match: (a) => a.startsWith('user.') || a.startsWith('invite.') || a.startsWith('client.'),
+  },
   { key: 'settings', label: 'Help notes', icon: Settings2, match: (a) => a.startsWith('faq.') },
 ]
 
@@ -56,7 +71,8 @@ export default function Audit() {
 
   const people = useMemo(() => [...new Set((rows ?? []).map((r) => r.user_id).filter(Boolean))] as string[], [rows])
   const shown = (rows ?? []).filter(
-    (r) => (group === 'all' || GROUPS.find((g) => g.key === group)!.match(r.action)) && (who === 'all' || r.user_id === who),
+    (r) =>
+      (group === 'all' || GROUPS.find((g) => g.key === group)!.match(r.action)) && (who === 'all' || r.user_id === who),
   )
 
   return (
@@ -66,7 +82,12 @@ export default function Audit() {
         description="Every sign-in, upload, file open and change of access. Written by the database, nobody can edit it."
         actions={
           <>
-            <Select value={group} onChange={(e) => setGroup(e.target.value)} className="w-full sm:w-48" aria-label="Kind">
+            <Select
+              value={group}
+              onChange={(e) => setGroup(e.target.value)}
+              className="w-full sm:w-48"
+              aria-label="Kind"
+            >
               <option value="all">Everything</option>
               {GROUPS.map((g) => (
                 <option key={g.key} value={g.key}>
@@ -104,7 +125,9 @@ export default function Audit() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-[13.5px]">
-                      <span className="font-medium">{r.user_id ? (byId.profile.get(r.user_id)?.full_name ?? 'Former user') : 'System'}</span>{' '}
+                      <span className="font-medium">
+                        {r.user_id ? (byId.profile.get(r.user_id)?.full_name ?? 'Former user') : 'System'}
+                      </span>{' '}
                       <span className="text-ink-2">{(ACTION_LABEL[r.action] ?? r.action).toLowerCase()}</span>
                     </p>
                     <p className="truncate text-[12.5px] text-muted">{r.detail}</p>

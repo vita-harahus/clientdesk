@@ -15,7 +15,7 @@ const sources = files('src').map((path) => ({ path, text: readFileSync(path, 'ut
 describe('no horizontal scroll', () => {
   it('clips sideways overflow on the page itself', () => {
     const css = readFileSync('src/index.css', 'utf8')
-    expect(css).toMatch(/html, body \{ overflow-x: clip;/)
+    expect(css).toMatch(/html,\s*body\s*\{\s*overflow-x: clip;/)
   })
 
   it('uses no widths tied to the whole viewport', () => {
@@ -32,7 +32,15 @@ describe('no horizontal scroll', () => {
     for (const { path, text } of sources) {
       for (const m of text.matchAll(/["'`]((?:[\w:[\]().,%-]+ )*?)grid( [^"'`]*)?["'`]/g)) {
         const classes = m[0]
-        if (/\bhidden\b/.test(classes.split(' ').filter((c) => !c.includes(':')).join(' '))) continue
+        if (
+          /\bhidden\b/.test(
+            classes
+              .split(' ')
+              .filter((c) => !c.includes(':'))
+              .join(' '),
+          )
+        )
+          continue
         expect(classes, path).toMatch(/(^|[\s"'`])grid-cols-\[(minmax\(0,1fr\)|repeat\(\d+,minmax\(0,1fr\)\))\]/)
       }
     }

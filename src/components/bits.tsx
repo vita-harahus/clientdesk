@@ -12,7 +12,13 @@ const PERIOD_TONE: Record<PeriodStatus, string> = {
 
 export function PeriodBadge({ status, className }: { status: PeriodStatus; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium', PERIOD_TONE[status], className)}>
+    <span
+      className={cn(
+        'inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium',
+        PERIOD_TONE[status],
+        className,
+      )}
+    >
       {PERIOD_STATUS_LABEL[status]}
     </span>
   )
@@ -27,7 +33,13 @@ const ITEM_TONE: Record<ItemStatus, string> = {
 
 export function ItemBadge({ status, className }: { status: ItemStatus; className?: string }) {
   return (
-    <span className={cn('inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium', ITEM_TONE[status], className)}>
+    <span
+      className={cn(
+        'inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium',
+        ITEM_TONE[status],
+        className,
+      )}
+    >
       {status === 'verified' && <Check className="size-3" />}
       {ITEM_STATUS_LABEL[status]}
     </span>
@@ -42,7 +54,13 @@ const ROLE_TONE: Record<Role, string> = {
 
 export function RolePill({ role, className }: { role: Role; className?: string }) {
   return (
-    <span className={cn('rounded-md px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide', ROLE_TONE[role], className)}>
+    <span
+      className={cn(
+        'rounded-md px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide',
+        ROLE_TONE[role],
+        className,
+      )}
+    >
       {ROLE_LABEL[role]}
     </span>
   )
@@ -70,13 +88,23 @@ export function Stepper({ status, compact = false }: { status: PeriodStatus; com
                 {done ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
               </span>
               {!compact && (
-                <span className={cn('max-w-[5.5rem] text-center text-[11.5px] font-medium leading-tight sm:max-w-none sm:whitespace-nowrap', current ? 'text-ink' : 'text-muted')}>
+                <span
+                  className={cn(
+                    'max-w-[5.5rem] text-center text-[11.5px] font-medium leading-tight sm:max-w-none sm:whitespace-nowrap',
+                    current ? 'text-ink' : 'text-muted',
+                  )}
+                >
                   {PERIOD_STATUS_LABEL[s]}
                 </span>
               )}
             </div>
             {i < PERIOD_STEPS.length - 1 && (
-              <span className={cn('mx-1.5 mt-[13px] h-0.5 min-w-3 flex-1 rounded-full', i < at || status === 'filed' ? 'bg-brand' : 'bg-line')} />
+              <span
+                className={cn(
+                  'mx-1.5 mt-[13px] h-0.5 min-w-3 flex-1 rounded-full',
+                  i < at || status === 'filed' ? 'bg-brand' : 'bg-line',
+                )}
+              />
             )}
           </li>
         )
@@ -102,7 +130,9 @@ export function FileGlyph({ mime, className }: { mime: string; className?: strin
         ? FileSpreadsheet
         : FileIcon
   return (
-    <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand', className)}>
+    <span
+      className={cn('flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand', className)}
+    >
       <Icon className="size-[18px]" strokeWidth={1.8} />
     </span>
   )
